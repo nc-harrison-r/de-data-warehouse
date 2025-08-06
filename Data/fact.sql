@@ -6,9 +6,8 @@ DROP TABLE IF EXISTS dim_area;
 DROP TABLE IF EXISTS dim_cohort_dates;
 DROP TABLE IF EXISTS dim_staff_data;
 
-
-
-
+-- Fact table = things you measure
+-- Dimension table = things you can describe
 
 CREATE TABLE dim_staff_data(
     staff_id INT PRIMARY KEY,
@@ -51,7 +50,6 @@ INSERT INTO dim_cohort_dates(
     SELECT DISTINCT next_cohort_date FROM staff;
     
 
-
 INSERT INTO dim_area(
     area
     )
@@ -68,8 +66,6 @@ INSERT INTO dim_manager(
     )
     SELECT DISTINCT manager FROM staff;
     
-
-
 
 CREATE TABLE fact_nc_staff (
     fact_id SERIAL PRIMARY KEY,
